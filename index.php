@@ -1,19 +1,24 @@
+<?php
+require_once 'db.php';
+?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <title>Valorant</title>
 </head>
 <body>
-  <div class="container">
-    <h1>Connexion</h1>
-    <form method="post" action="traitement.php">
-      <input type="text" name="login" placeholder="Login">
-      <input type="password" name="mot_de_passe" placeholder="Mot de passe">
-      <button type="submit">Se connecter</button>
-    </form>
+  <a href="connexion.php" class="btn-connexion">Connexion</a>
+  <div class="welcome-container">
+    <h1 class="welcome-text">
+     <img src="assets/img/valorant.png" alt="Valorant" class="logo-valorant" />
+    </h1>
   </div>
+
+  <footer id="footer"></footer>
 </body>
 </html>

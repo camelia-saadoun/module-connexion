@@ -1,5 +1,6 @@
 <?php
 try{
+/** @var PDO $pdo */
 $pdo = new PDO("mysql:host=localhost;dbname=moduleconnexion", "root", "");
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {

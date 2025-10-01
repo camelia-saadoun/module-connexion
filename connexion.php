@@ -1,25 +1,25 @@
-<?php
-require_once 'db.php';
-?>
 
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <title>Valorant</title>
 </head>
 <body>
-      <!-- Formulaire -->
-     <form method="POST" action="">
-        <label> Login : <input type="text" name="nom"></label><br>
-        <label> Password : <input type="text" name="prenom"></label><br>       
-        <input type="submit" value="Envoyer">
+    <header>
+        <img src="assets/img/light red logo.png" alt="" width="150px">
+    </header>
+        
+  <div class="container">
+    <h1>Connexion</h1>
+    <form method="post" action="traitement.php">
+      <input type="text" name="login" placeholder="Login">
+      <input type="password" name="password" placeholder="Mot de passe">
+      <button type="submit">Se connecter</button>
     </form>
-
-    
+  </div>
 </body>
 </html>
