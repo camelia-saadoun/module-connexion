@@ -1,0 +1,89 @@
+ *{
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+}
+
+/* Arrière-plan global */
+body {
+  font-family: 'Orbitron', sans-serif; /* Police futuriste (Google Fonts possible) */
+  background: #0f1923; /* Bleu foncé proche du thème Valorant */
+  color: #ece8e1; /* Blanc cassé du jeu */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Conteneur style carte futuriste */
+.container {
+  background: #1c252e;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255, 70, 85, 0.6); /* Glow rouge Valorant */
+  text-align: center;
+  width: 350px;
+  border: 2px solid #ff4655; /* Rouge signature Valorant */
+}
+
+/* Titre */
+.container h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #ff4655; /* Accent rouge */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* Inputs */
+.container input[type="text"],
+.container input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #0f1923;
+  border: 2px solid #ece8e1;
+  border-radius: 8px;
+  color: #ece8e1;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.container input:focus {
+  border-color: #ff4655;
+  box-shadow: 0 0 10px rgba(255, 70, 85, 0.8);
+}
+
+/* Bouton */
+.container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #ff4655;
+  color: #ece8e1;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.container button:hover {
+  background: #d13b47;
+  transform: scale(1.05);
+}
+
+/* Petit effet futuriste */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 50px;
+  height: 50px;
+  background: #ff4655;
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 40% 100%, 0 100%);
+}
