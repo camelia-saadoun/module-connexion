@@ -1,5 +1,7 @@
 <?php
 require_once 'db.php';
+session_start();
+
 ?>
 
 <!DOCTYPE html>
@@ -12,14 +14,16 @@ require_once 'db.php';
     <title>Valorant</title>
 </head>
 <body>
-  <div class="btn-group">
-    <a href="connexion.php" class="btn-connexion">Connexion</a>
-    <a href="inscription.php" class="btn-inscription">Inscription</a>
-  </div>
+
   <div class="welcome-container">
     <h1 class="welcome-text">
      <img src="assets/img/valorant.png" alt="Valorant" class="logo-valorant" />
     </h1>
+  </div>
+
+  <div class="btn-group"> 
+    <a href="connexion.php" class="btn-connexion">Connexion</a>
+    <a href="inscription.php" class="btn-inscription">Inscription</a>
   </div>
 
   <footer id="footer"></footer>

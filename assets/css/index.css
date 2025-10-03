@@ -3,16 +3,24 @@ body {
   padding: 0;
   background: #dd2544;
   min-height: 100vh;
+  display: flex; /* centre le contenu horizontalement et verticalement */
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
 
 .btn-group {
-  position: absolute;
-  top: 30px;
-  right: 40px;
+  /* Place le groupe de boutons sous le logo et le centrer */
+
+  position: static;
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
   gap: 16px;
-  z-index: 10;
+  margin-top: 18px;
 }
+
 
 .btn-connexion, .btn-inscription {
   padding: 12px 28px;
@@ -23,6 +31,8 @@ body {
   font-size: 1rem;
   font-weight: bold;
   text-decoration: none;
+  display: inline-block; /* S'assure que les liens <a> ne s'étendent pas sur toute la largeur */
+
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   transition: background 0.2s, color 0.2s;
   font-family: 'Orbitron', sans-serif;
@@ -35,6 +45,17 @@ body {
 .welcome-container {
   text-align: center;
 }
+
+/* Logo centré et responsive */
+
+.logo-valorant {
+  width: 420px; /* taille par défaut */
+  max-width: 70vw; /* s'adapte aux petits écrans */
+  height: auto;
+  display: block;
+  margin: 0 auto; /* s'assure qu'il reste centré */
+}
+
 
 .welcome-text {
   font-size: 3rem;

@@ -18,6 +18,7 @@ require_once 'db.php';
     <div class="container">
         <h1>Inscription</h1>
         <form method="post" action="traitement.php">
+            <input type="hidden" name="action" value="register">
             <input type="text" name="login" placeholder="Login" required>
             <input type="text" name="prenom" placeholder="Prénom" required>
             <input type="text" name="nom" placeholder="Nom" required>

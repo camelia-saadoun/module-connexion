@@ -1,15 +1,84 @@
 <?php
 require_once 'db.php';
-if (isset($_POST['login']) && isset($_POST['password'])) { //vérifier les données du formulaire sont présents.
-   if ($_POST['login']!= '' && $_POST['password'] != ''){  //véirifer que les données du formulaire ne sont pas vides.
-   
-    $stmt=$pdo->prepare("select * from utilisateurs where login = ? and password = ?;"); //préparation de la requête avec PDO
-   $stmt->execute([$_POST['login'], $_POST['password']]);
-   $result=$stmt->fetch(PDO::FETCH_ASSOC);
-   // var_dump($result); // debug
-    
-    session_start();// Démarre la session 
-    $_SESSION["login"] = $result["login"];// créer des propriétés dans la superglobal ex. : $_SESSION["login"] = $result["login"];
-    header("Location: index.php");// Redirigé l'utilisateur ex. : header("Location: /index.php") à rediriger sur le profil;
-}}                  
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Inscription
+    if (isset($_POST['action']) && $_POST['action'] === 'register') {
+        $login = trim($_POST['login'] ?? '');
+        $prenom = trim($_POST['prenom'] ?? '');
+        $nom = trim($_POST['nom'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+        $password_confirm = trim($_POST['password_confirm'] ?? '');
+
+        // Validation simple
+        if ($login === '' || $prenom === '' || $nom === '' || $password === '' || $password_confirm === '') {
+            header('Location: inscription.php');
+            exit;
+        }
+
+        if ($password !== $password_confirm) {
+            // mots de passe différents
+            header('Location: inscription.php');
+            exit;
+        }
+
+        // Vérifier si le login existe déjà
+        $check = $pdo->prepare('SELECT id FROM utilisateurs WHERE login = ?');
+        $check->execute([$login]);
+        if ($check->fetch()) {
+            // login déjà utilisé
+            header('Location: inscription.php');
+            exit;
+        }
+
+        // Insérer en base (sans hash, comme demandé)
+        $insert = $pdo->prepare('INSERT INTO utilisateurs (login, prenom, nom, password) VALUES (?, ?, ?, ?)');
+        $insert->execute([$login, $prenom, $nom, $password]);
+
+        // Après inscription, rediriger vers la page de connexion
+        header('Location: connexion.php');
+        exit;
+    }
+
+    // Connexion
+    if (isset($_POST['login'], $_POST['password'])) {
+        $login = trim($_POST['login']);
+        $password = trim($_POST['password']);
+
+        if ($login === '' || $password === '') {
+            header('Location: connexion.php');
+            exit;
+        }
+
+        $stmt = $pdo->prepare('SELECT * FROM utilisateurs WHERE login = ? AND password = ?');
+        $stmt->execute([$login, $password]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user) {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            $_SESSION['login'] = $user['login'];
+
+            // Si l'utilisateur est 'admin', on redirige vers la page admin
+            if (isset($user['login']) && $user['login'] === 'admin') {
+                header('Location: admin.php');
+                exit;
+            }
+
+            // Utilisateur normal -> profil
+            header('Location: profil.php');
+            exit;
+        }
+
+        // échec de l'authentification
+        header('Location: connexion.php');
+        exit;
+    }
+}
+
+// Si accès direct sans POST valide, rediriger vers la page de connexion
+header('Location: connexion.php');
+exit;
+
 ?>

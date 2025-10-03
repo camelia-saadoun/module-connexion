@@ -16,9 +16,10 @@ require_once 'db.php';
         <img src="assets/img/light red logo.png" alt="" width="170px" id="logo-connexion">
     </header>
         
-  <div class="container">
+    <div class="container">
     <h1>Connexion</h1>
     <form method="post" action="traitement.php">
+      <input type="hidden" name="action" value="login">
       <input type="text" name="login" placeholder="Login">
       <input type="password" name="password" placeholder="Mot de passe">
       <button type="submit" class="text-button">Se connecter</button>
