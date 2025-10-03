@@ -7,9 +7,25 @@ require_once 'db.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <title>Inscription - Valorant</title>
 </head>
 <body>
-    
+    <header>
+        <img src="assets/img/light red logo.png" alt="" width="170px" id="logo-connexion">
+    </header>
+    <div class="container">
+        <h1>Inscription</h1>
+        <form method="post" action="traitement.php">
+            <input type="text" name="login" placeholder="Login" required>
+            <input type="text" name="prenom" placeholder="Prénom" required>
+            <input type="text" name="nom" placeholder="Nom" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <input type="password" name="password_confirm" placeholder="Confirmer le mot de passe" required>
+            <button type="submit" class="text-button">S'inscrire</button>
+        </form>
+    </div>
+    <footer class="footer"></footer>
 </body>
 </html>

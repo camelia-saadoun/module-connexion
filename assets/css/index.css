@@ -1,17 +1,20 @@
- body {
+body {
   margin: 0;
   padding: 0;
   background: #dd2544;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.btn-connexion {
+.btn-group {
   position: absolute;
   top: 30px;
   right: 40px;
+  display: flex;
+  gap: 16px;
+  z-index: 10;
+}
+
+.btn-connexion, .btn-inscription {
   padding: 12px 28px;
   background: #fff;
   color: #000;
@@ -22,10 +25,8 @@
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   transition: background 0.2s, color 0.2s;
-  z-index: 10;
   font-family: 'Orbitron', sans-serif;
 }
-
 .btn-connexion:hover {
   background: #000;
   color: #fff;
