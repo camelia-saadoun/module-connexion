@@ -17,7 +17,9 @@ body {
   margin: 0;               /* Supprime toute marge par défaut du body */
 }
 
-
+#logo-connexion{
+  margin-top: 100px;
+}
 /* Conteneur style carte futuriste */
 .container {
   position: relative;      /* Permet aux pseudo-éléments (comme ::before) d’être positionnés par rapport au container */
@@ -28,6 +30,7 @@ body {
   text-align: center;      /* Centre le texte à l’intérieur */
   width: 350px;            /* Largeur fixe du formulaire */
   border: 2px solid #ff4655; /* Bordure rouge signature Valorant */
+  margin-top: 50px; 
 }
 
 
@@ -77,6 +80,24 @@ body {
   font-weight: bold;       /* Texte en gras */
   cursor: pointer;         /* Curseur main au survol */
   transition: background 0.3s, transform 0.2s; /* Animation douce au hover */
+}
+
+.text-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #007BFF;
+    /* text-decoration: underline; */
+    cursor: pointer;
+
+    font-family: 'Orbitron', sans-serif; /* <-- ici */
+    font-weight: 700; /* si tu veux le gras */
+    font-size: 1em;
+}
+
+.text-button:hover {
+    color: #0056b3;
+    text-decoration: none;
 }
 
 

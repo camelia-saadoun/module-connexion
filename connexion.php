@@ -1,3 +1,6 @@
+<?php
+require_once 'db.php';
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -10,7 +13,7 @@
 </head>
 <body>
     <header>
-        <img src="assets/img/light red logo.png" alt="" width="150px">
+        <img src="assets/img/light red logo.png" alt="" width="170px" id="logo-connexion">
     </header>
         
   <div class="container">
@@ -18,8 +21,9 @@
     <form method="post" action="traitement.php">
       <input type="text" name="login" placeholder="Login">
       <input type="password" name="password" placeholder="Mot de passe">
-      <button type="submit">Se connecter</button>
+      <button type="submit" class="text-button">Se connecter</button>
     </form>
   </div>
+  <footer class="footer"></footer>
 </body>
 </html>
