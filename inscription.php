@@ -13,7 +13,8 @@ require_once 'db.php';
 </head>
 <body>
     <header>
-        <img src="assets/img/light red logo.png" alt="" width="170px" id="logo-connexion">
+        <a href="index.php" class="text-button back-link">Retour</a>
+        <img src="assets/img/blanc logo.png" alt="" width="170px" id="logo-connexion">
     </header>
     <div class="container">
         <h1>Inscription</h1>
@@ -27,6 +28,6 @@ require_once 'db.php';
             <button type="submit" class="text-button">S'inscrire</button>
         </form>
     </div>
-    <footer class="footer"></footer>
+    <footer class="footer">&copy; 2025 Valorant</footer>
 </body>
 </html>

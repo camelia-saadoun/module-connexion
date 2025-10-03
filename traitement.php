@@ -2,6 +2,62 @@
 require_once 'db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Mise à jour du profil
+    if (isset($_POST['action']) && $_POST['action'] === 'update_profile') {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (!isset($_SESSION['login'])) {
+            header('Location: connexion.php');
+            exit;
+        }
+
+        $currentLogin = $_SESSION['login'];
+        $newLogin = trim($_POST['login'] ?? '');
+        $prenom = trim($_POST['prenom'] ?? '');
+        $nom = trim($_POST['nom'] ?? '');
+        $password = trim($_POST['password'] ?? '');
+        $password_confirm = trim($_POST['password_confirm'] ?? '');
+
+        if ($newLogin === '' || $prenom === '' || $nom === '') {
+            header('Location: profil.php');
+            exit;
+        }
+
+        if ($password !== '' && $password !== $password_confirm) {
+            // mots de passe différents
+            header('Location: profil.php');
+            exit;
+        }
+
+        // Si le login change, vérifier qu'il n'est pas déjà pris par un autre utilisateur
+        if ($newLogin !== $currentLogin) {
+            $check = $pdo->prepare('SELECT id FROM utilisateurs WHERE login = ?');
+            $check->execute([$newLogin]);
+            if ($check->fetch()) {
+                // login déjà utilisé
+                header('Location: profil.php');
+                exit;
+            }
+        }
+
+        if ($password === '') {
+            // Ne met à jour que login, prenom, nom
+            $update = $pdo->prepare('UPDATE utilisateurs SET login = ?, prenom = ?, nom = ? WHERE login = ?');
+            $update->execute([$newLogin, $prenom, $nom, $currentLogin]);
+        } else {
+            // Met à jour aussi le mot de passe (sans hash, conforme à la demande)
+            $update = $pdo->prepare('UPDATE utilisateurs SET login = ?, prenom = ?, nom = ?, password = ? WHERE login = ?');
+            $update->execute([$newLogin, $prenom, $nom, $password, $currentLogin]);
+        }
+
+    // Mettre à jour la session si le login a changé
+    $_SESSION['login'] = $newLogin;
+
+    // Rediriger avec un flag de succès
+    header('Location: profil.php?updated=1');
+        exit;
+    }
     // Inscription
     if (isset($_POST['action']) && $_POST['action'] === 'register') {
         $login = trim($_POST['login'] ?? '');

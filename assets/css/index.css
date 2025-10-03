@@ -1,26 +1,38 @@
-body {
+* {
   margin: 0;
   padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column; /* header en haut, main au milieu, footer en bas */
   background: #dd2544;
-  min-height: 100vh;
-  display: flex; /* centre le contenu horizontalement et verticalement */
+  font-family: 'Orbitron', sans-serif;
+}
+
+header {
+  height: 100px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  flex: 1; /* prend tout l’espace restant entre header et footer */
+  display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
 }
 
 .btn-group {
-  /* Place le groupe de boutons sous le logo et le centrer */
-
-  position: static;
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
   gap: 16px;
-  margin-top: 18px;
+  margin-top: 50px;
 }
-
 
 .btn-connexion, .btn-inscription {
   padding: 12px 28px;
@@ -31,43 +43,30 @@ body {
   font-size: 1rem;
   font-weight: bold;
   text-decoration: none;
-  display: inline-block; /* S'assure que les liens <a> ne s'étendent pas sur toute la largeur */
-
+  display: inline-block;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   transition: background 0.2s, color 0.2s;
-  font-family: 'Orbitron', sans-serif;
 }
+
 .btn-connexion:hover {
   background: #000;
   color: #fff;
 }
 
-.welcome-container {
-  text-align: center;
-}
-
-/* Logo centré et responsive */
-
 .logo-valorant {
-  width: 420px; /* taille par défaut */
-  max-width: 70vw; /* s'adapte aux petits écrans */
+  width: 500px;
+  max-width: 70vw;
   height: auto;
   display: block;
-  margin: 0 auto; /* s'assure qu'il reste centré */
+  margin: 0 auto;
 }
 
-
-.welcome-text {
-  font-size: 3rem;
-  font-family: Arial, Helvetica, sans-serif;
+footer {
+  height: 100px;
+  background-color: #000;
   color: #fff;
-  text-shadow: 2px 2px 8px #000;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-.welcome-text .valorant-half {
-  background: linear-gradient(to right, #000 50%, #fff 50%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-} 
-

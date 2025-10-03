@@ -1,0 +1,85 @@
+/* Styles spécifiques à la page profil.php */
+
+.profile-header-left {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+}
+
+.profile-header-right {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+
+.logout-button {
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: underline;
+}
+
+.profile-main {
+  max-width: 800px;
+  margin: 140px auto 40px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.profile-success {
+  background: #d4edda;
+  color: #155724;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.profile-main input[type="text"],
+.profile-main input[type="password"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-save {
+  background: #ff4655;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-cancel {
+  background: #ccc;
+  color: #000;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
