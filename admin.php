@@ -25,7 +25,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
 
     <header class="header">   
-        <img src="assets/img/blanc logo.png" alt="" width="100px" id="logo-connexion">     
+        <img src="assets/img/blanc logo.png" alt="" width="200px" id="logo-connexion">     
         <div class="right">
             <form id="logoutForm" method="post" action="deconnexion.php" style="display:inline">
                 <button class="logout-button">Déconnexion</button>
@@ -34,7 +34,7 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </header>
 
     <main class="container">
-        <h1>Page Admin</h1>
+        <h1 class="h1-admin">Page Admin</h1>
 
         <table>
             <thead>

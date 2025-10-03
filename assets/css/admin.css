@@ -37,6 +37,10 @@ body {
 .header .left { left: 16px; }
 .header .right { right: 16px; }
 
+
+.h1-admin{
+  padding-bottom: 30px;
+}
 .back-link, .logout-button {
   color: #fff;
   text-decoration: underline;

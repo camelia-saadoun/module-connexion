@@ -28,7 +28,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 </head>
 <body>
     <header>
-        <img src="assets/img/blanc logo.png" alt="" width="200px" id="logo-connexion">
+        <img src="assets/img/blanc logo.png" alt="" width="150px" id="logo-connexion">
         <div class="profile-header-right">
             <form id="logoutFormProfile" method="post" action="deconnexion.php" style="display:inline">
                 <button class="logout-button">Se déconnecter</button>
@@ -44,7 +44,6 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
                 Profil mis à jour avec succès.
             </div>
         <?php endif; ?>
-
         <?php if ($user): ?>
             <form method="post" action="traitement.php">
                 <input type="hidden" name="action" value="update_profile">
@@ -82,6 +81,8 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
         <?php else: ?>
             <p>Utilisateur introuvable.</p>
         <?php endif; ?>
+
+        
     </main>
 
     <footer class="footer">&copy; 2025 Valorant</footer>

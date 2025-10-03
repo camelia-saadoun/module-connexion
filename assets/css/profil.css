@@ -24,10 +24,20 @@
 
 .profile-main {
   max-width: 800px;
-  margin: 140px auto 40px;
+  margin: 60px auto 40px;
   text-align: center;
   padding: 0 16px;
+
+   background: #1c252e;     /* Fond sombre pour le formulaire */
+  padding: 40px;           /* Espace intérieur autour du contenu */
+  border-radius: 16px;     /* Coins arrondis */
+  box-shadow: 0 0 25px rgba(255, 70, 85, 0.6); /* Ombre rouge-glow autour du container */
+  text-align: center;      /* Centre le texte à l’intérieur */
+  width: 550px;            /* Largeur fixe du formulaire */
+  border: 2px solid #ff4655; /* Bordure rouge signature Valorant */
+  
 }
+
 
 .profile-success {
   background: #d4edda;
@@ -38,7 +48,7 @@
 }
 
 .form-row {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   text-align: left;
 }
 
@@ -52,7 +62,8 @@
 
 .profile-actions {
   display: flex;
-  gap: 12px;
+  gap: 20px; /* espace entre les deux boutons */
+  margin-top: 20px; /* espace entre les champs et les boutons */
   justify-content: center;
 }
 
@@ -83,3 +94,5 @@
   font-size: 1rem;
   cursor: pointer;
 }
+
+
